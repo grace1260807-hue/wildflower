@@ -1,0 +1,2807 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌸 충청북도 우리 동네 야생화 도감</title>
+  <!-- Pretendard & Noto Sans KR 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    :root {
+      --primary: #2E7D32;
+      --primary-dark: #1B5E20;
+      --primary-light: #E8F5E9;
+      --accent: #FBC02D;
+      --accent-soft: #FFF8E1;
+      --bg-paper: #FAF8F5;
+      --card-bg: #FFFFFF;
+      --text-main: #263238;
+      --text-sub: #546E7A;
+      --border-soft: #E5E0D8;
+      --shadow-sm: 0 3px 10px rgba(46, 125, 50, 0.06);
+      --shadow-md: 0 8px 24px rgba(38, 50, 56, 0.09);
+      --shadow-lg: 0 18px 44px rgba(38, 50, 56, 0.16);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-paper);
+      background-image:
+        radial-gradient(rgba(46, 125, 50, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(251, 192, 45, 0.04) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 96px;
+    }
+
+    /* ================= 상단 헤더 & 탐색 필터 바 ================= */
+    header {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F4F9F4 100%);
+      border-bottom: 2px solid #E2ECE2;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(46, 125, 50, 0.06);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 20px 14px;
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary) 0%, #43A047 100%);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .header-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 수채화 모드 토글 스위치 */
+    .watercolor-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFDF7;
+      border: 1.5px solid #E6DEC8;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #5D4037;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s;
+    }
+
+    .watercolor-toggle:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .toggle-pill {
+      width: 36px;
+      height: 20px;
+      background: #CFD8DC;
+      border-radius: 999px;
+      position: relative;
+      transition: background 0.25s;
+    }
+
+    .toggle-pill::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.25s;
+    }
+
+    .watercolor-toggle.active .toggle-pill {
+      background: var(--primary);
+    }
+
+    .watercolor-toggle.active .toggle-pill::after {
+      transform: translateX(16px);
+    }
+
+    .count-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid #C8E6C9;
+    }
+
+    /* 검색 및 필터 영역 */
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box span {
+      position: absolute;
+      left: 14px;
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text-main);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.14);
+    }
+
+    .region-select {
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      min-width: 155px;
+    }
+
+    .region-select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .chip-groups {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-right: 2px;
+    }
+
+    .chip-btn {
+      border: 1.5px solid var(--border-soft);
+      background: #FFFFFF;
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--primary);
+      background: #F1F8E9;
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(46, 125, 50, 0.25);
+    }
+
+    .chip-btn.season-btn.active {
+      background: #388E3C;
+      border-color: #388E3C;
+    }
+
+    /* ================= 메인 도감 그리드 ================= */
+    main {
+      max-width: 1280px;
+      margin: 24px auto 0;
+      padding: 0 20px;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    @media (max-width: 1120px) {
+      .book-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 780px) {
+      .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .book-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 첫 번째 자리: '+ 새 야생화 카드 만들기' 대형 버튼 카드 */
+    .add-card-slot {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F6FBF6 100%);
+      border: 2.5px dashed #81C784;
+      border-radius: var(--radius-lg);
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 20px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .add-card-slot:hover {
+      border-color: var(--primary);
+      background: #EDF7ED;
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .add-card-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #3E2723;
+      font-size: 34px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(251, 192, 45, 0.4);
+      transition: transform 0.25s;
+    }
+
+    .add-card-slot:hover .add-card-circle {
+      transform: scale(1.08) rotate(90deg);
+    }
+
+    .add-card-slot h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .add-card-slot p {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    /* 야생화 도감 카드 */
+    .flower-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      position: relative;
+    }
+
+    .flower-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+      border-color: #A5D6A7;
+    }
+
+    /* 수채화 세밀화 썸네일 프레임 */
+    .thumb-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #F4EFE6;
+      overflow: hidden;
+      border-bottom: 1px solid #EFECE4;
+    }
+
+    .thumb-img-base,
+    .thumb-img-wash {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease, filter 0.3s ease, opacity 0.3s ease;
+    }
+
+    .flower-card:hover .thumb-img-base,
+    .flower-card:hover .thumb-img-wash {
+      transform: scale(1.04);
+    }
+
+    /* 수채화 모드 ON 효과 (자체 CSS + SVG 필터 조합) */
+    body.watercolor-on .thumb-img-base {
+      filter: url(#watercolor-svg-filter) saturate(1.38) contrast(0.92) brightness(1.06);
+    }
+
+    body.watercolor-on .thumb-img-wash {
+      display: block;
+      filter: blur(7px) saturate(1.55) brightness(1.08);
+      mix-blend-mode: soft-light;
+      opacity: 0.68;
+      transform: scale(1.05);
+    }
+
+    body:not(.watercolor-on) .thumb-img-wash {
+      display: none;
+    }
+
+    /* 수채화 도화지 질감 및 가장자리 번짐 비네팅 오버레이 */
+    .watercolor-paper-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at center, transparent 58%, rgba(250, 248, 245, 0.78) 100%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 2px, rgba(220, 212, 196, 0.06) 2px, rgba(220, 212, 196, 0.06) 4px);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    body.watercolor-on .watercolor-paper-overlay {
+      opacity: 1;
+    }
+
+    .thumb-badges-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .badge-season {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(4px);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .badge-photo-count {
+      background: rgba(38, 50, 56, 0.78);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-flower-name {
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .badge-unknown {
+      background: #FFF3E0;
+      color: #E65100;
+      border: 1px solid #FFCC80;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .card-place {
+      font-size: 0.87rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #F4F9F4;
+      padding: 6px 10px;
+      border-radius: 9px;
+    }
+
+    .card-footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.79rem;
+      color: var(--text-sub);
+      border-top: 1px dashed #ECE7DE;
+      padding-top: 9px;
+    }
+
+    /* ================= 우측 하단 플로팅 액션 버튼(FAB) ================= */
+    .fab-btn {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 45;
+      background: linear-gradient(135deg, var(--primary) 0%, #388E3C 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 24px;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(46, 125, 50, 0.38);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .fab-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 28px rgba(46, 125, 50, 0.45);
+    }
+
+    /* ================= 모달 공통 스타일 ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 34, 28, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1.5px solid #E4E0D8;
+      animation: modalPop 0.22s ease-out;
+    }
+
+    .modal-box.detail-wide {
+      max-width: 960px;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #FFFFFF;
+      padding: 18px 24px;
+      border-bottom: 1.5px solid #EFECE6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid #E0DDD5;
+      background: #FAF8F5;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .btn-close:hover {
+      background: #FFEBEE;
+      color: #C62828;
+      border-color: #FFCDD2;
+    }
+
+    .modal-body {
+      padding: 22px 24px 28px;
+    }
+
+    /* ================= 입력 폼 스타일 (생성 & 편집 공용) ================= */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 7px;
+    }
+
+    .form-label small {
+      font-weight: 500;
+      color: var(--text-sub);
+      margin-left: 4px;
+    }
+
+    .name-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .text-input,
+    .select-input,
+    .textarea-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #DCD7CD;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #FFFFFF;
+      color: var(--text-main);
+      transition: border-color 0.2s;
+    }
+
+    .text-input:focus,
+    .select-input:focus,
+    .textarea-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+    }
+
+    .text-input:disabled {
+      background: #F3F1EC;
+      color: #8D6E63;
+      font-weight: 700;
+    }
+
+    .name-input-row .text-input {
+      flex: 1 1 220px;
+    }
+
+    .unknown-checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--accent-soft);
+      border: 1.5px solid #FFE082;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #6D4C41;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .unknown-checkbox-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .two-col-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .two-col-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 다중 사진첩 업로드 & 썸네일 선택기 */
+    .photo-upload-box {
+      border: 2px dashed #A5D6A7;
+      background: #F7FBF7;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .upload-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .upload-trigger-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .photo-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .preview-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2.5px solid transparent;
+      background: #EEE;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .preview-item.is-cover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .btn-star-cover {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: rgba(38, 50, 56, 0.72);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preview-item.is-cover .btn-star-cover {
+      background: var(--accent);
+      color: #3E2723;
+    }
+
+    .btn-remove-photo {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(198, 40, 40, 0.88);
+      color: #FFF;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1.5px solid #EFECE6;
+    }
+
+    .btn-secondary {
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: 1.5px solid #D7D2C8;
+      background: #FAF8F5;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      padding: 11px 24px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 0.96rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(46, 125, 50, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    /* ================= 상세 페이지 모달 스타일 ================= */
+    .detail-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-edit-mode {
+      background: var(--accent-soft);
+      border: 1.5px solid #FFD54F;
+      color: #5D4037;
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn-edit-mode:hover {
+      background: #FFECB3;
+    }
+
+    .btn-print-sheet {
+      background: var(--primary);
+      border: none;
+      color: #FFFFFF;
+      padding: 8px 15px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(46, 125, 50, 0.24);
+    }
+
+    .btn-print-sheet:hover {
+      background: var(--primary-dark);
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .detail-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 사진첩 갤러리 뷰어 */
+    .gallery-viewer {
+      background: #F7F5F0;
+      border: 1.5px solid #E6E1D6;
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .gallery-main-stage {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #EAE5DA;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-main-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-caption-bar {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .gallery-pill {
+      background: rgba(33, 33, 33, 0.72);
+      color: #FFF;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .gallery-thumbs {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .gallery-thumb-btn {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2.5px solid transparent;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      opacity: 0.72;
+      transition: all 0.18s;
+    }
+
+    .gallery-thumb-btn.active {
+      border-color: var(--primary);
+      opacity: 1;
+      transform: scale(1.03);
+    }
+
+    .gallery-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 도감 양식 정보 섹션 */
+    .encyclopedia-sheet {
+      background: #FFFEFA;
+      border: 1.5px solid #E5DFD2;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sheet-header-block {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 12px;
+    }
+
+    .sheet-meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tag-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .sheet-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-section-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .place-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .place-list li {
+      background: #F4F9F4;
+      border: 1px solid #DCEBDC;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #2E4B32;
+    }
+
+    /* 누적 관찰 기록 타임라인 */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline-item {
+      background: #FAF8F4;
+      border-left: 4px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      padding: 11px 14px;
+    }
+
+    .timeline-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .timeline-item-text {
+      font-size: 0.93rem;
+      color: var(--text-main);
+      white-space: pre-line;
+    }
+
+    /* 상세 페이지 내 인라인 편집 패널 */
+    .edit-panel-box {
+      background: #FFFDF6;
+      border: 2px solid #FFE082;
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .edit-panel-banner {
+      background: #FFF8E1;
+      color: #5D4037;
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-append-box {
+      background: #FFFFFF;
+      border: 1.5px solid #E6E0D4;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .btn-mini-add {
+      background: #E8F5E9;
+      color: var(--primary-dark);
+      border: 1.5px solid #A5D6A7;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-mini-add:hover {
+      background: #C8E6C9;
+    }
+
+    /* 빈 검색 결과 안내 */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 1.5px dashed #D7D2C8;
+      color: var(--text-sub);
+    }
+
+    /* 토스트 알림 */
+    .toast-msg {
+      position: fixed;
+      bottom: 92px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #263238;
+      color: #FFFFFF;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= A4 초등학생 관찰 학습지 인쇄 전용 레이아웃 ================= */
+    #print-worksheet-area {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      header,
+      main,
+      .fab-btn,
+      .modal-backdrop,
+      .toast-msg,
+      svg.svg-filters {
+        display: none !important;
+      }
+
+      #print-worksheet-area {
+        display: block !important;
+        width: 100%;
+        color: #111111;
+        font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+      }
+
+      .ws-frame {
+        border: 2.5px solid #2E7D32;
+        border-radius: 14px;
+        padding: 16px 20px;
+        min-height: 268mm;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .ws-header {
+        text-align: center;
+        border-bottom: 2px solid #2E7D32;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+      }
+
+      .ws-sub-label {
+        font-size: 10pt;
+        font-weight: 700;
+        color: #2E7D32;
+        letter-spacing: 0.04em;
+      }
+
+      .ws-title {
+        font-size: 20pt;
+        font-weight: 800;
+        margin: 4px 0 10px;
+        color: #1B5E20;
+      }
+
+      .ws-student-row {
+        display: flex;
+        justify-content: flex-end;
+        gap: 14px;
+        font-size: 11pt;
+        font-weight: 700;
+      }
+
+      .ws-blank-line {
+        display: inline-block;
+        border-bottom: 1.5px solid #333;
+        min-width: 48px;
+        text-align: center;
+      }
+
+      .ws-blank-name {
+        min-width: 90px;
+      }
+
+      .ws-info-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 12px;
+        font-size: 10.5pt;
+      }
+
+      .ws-info-table th,
+      .ws-info-table td {
+        border: 1.5px solid #81C784;
+        padding: 7px 10px;
+        text-align: left;
+      }
+
+      .ws-info-table th {
+        background: #E8F5E9;
+        color: #1B5E20;
+        width: 18%;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .ws-middle-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .ws-box {
+        border: 1.5px solid #81C784;
+        border-radius: 10px;
+        padding: 10px;
+      }
+
+      .ws-box-title {
+        font-size: 10.5pt;
+        font-weight: 800;
+        color: #1B5E20;
+        margin-bottom: 6px;
+        border-bottom: 1px dashed #A5D6A7;
+        padding-bottom: 4px;
+      }
+
+      .ws-photo-wrap {
+        width: 100%;
+        height: 58mm;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #FAFAFA;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .ws-photo-wrap img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+
+      .ws-draw-area {
+        width: 100%;
+        height: 58mm;
+        border: 1px dashed #BDBDBD;
+        border-radius: 6px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 6px;
+        font-size: 8.5pt;
+        color: #888;
+      }
+
+      .ws-memo-box {
+        border: 1.5px solid #81C784;
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        font-size: 10pt;
+        line-height: 1.55;
+        min-height: 36mm;
+      }
+
+      .ws-reflection-box {
+        border: 1.5px solid #2E7D32;
+        border-radius: 10px;
+        padding: 10px 12px;
+      }
+
+      .ws-ruled-line {
+        height: 8.5mm;
+        border-bottom: 1px solid #9E9E9E;
+      }
+
+      .ws-footer {
+        text-align: center;
+        font-size: 9pt;
+        color: #555;
+        margin-top: 8px;
+      }
+    }
+  </style>
+</head>
+<body class="watercolor-on">
+  <!-- SVG 수채화 질감/번짐 효과용 필터 (외부 API 없이 자체 렌더링) -->
+  <svg class="svg-filters" width="0" height="0" style="position:absolute;">
+    <defs>
+      <filter id="watercolor-svg-filter" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+        <feGaussianBlur in="displaced" stdDeviation="0.45" result="softened" />
+        <feComponentTransfer in="softened">
+          <feFuncR type="linear" slope="1.04" intercept="0.01" />
+          <feFuncG type="linear" slope="1.04" intercept="0.01" />
+          <feFuncB type="linear" slope="1.03" intercept="0.01" />
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ================= 1. 상단 헤더 & 탐색 필터 바 ================= -->
+  <header>
+    <div class="header-inner">
+      <div class="title-row">
+        <div class="brand">
+          <div class="brand-icon">🌸</div>
+          <div class="brand-text">
+            <h1>충청북도 우리 동네 야생화 도감</h1>
+            <p>충북 야생화 교사 연구회 &amp; 초등 생태 탐사 기록장</p>
+          </div>
+        </div>
+
+        <div class="header-controls-right">
+          <span class="count-badge" id="syncStatusBadge" style="background:#FFF8E1; color:#6D4C41; border-color:#FFE082;">🔄 실시간 공동 도감 연결 중...</span>
+          <button type="button" id="watercolorToggleBtn" class="watercolor-toggle active" title="도감 카드 겉면 수채화 세밀화 효과 켜기/끄기">
+            <span>🎨 수채화 도감 모드</span>
+            <span class="toggle-pill"></span>
+          </button>
+          <span class="count-badge" id="totalCountBadge">총 8종의 야생화</span>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-top-row">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="야생화 이름, 장소(예: 무심천, 속리산), 특징을 검색해 보세요" />
+          </div>
+          <select id="regionSelect" class="region-select" aria-label="충북 시군 지역 선택">
+            <option value="ALL">📍 충북 전체 (11개 시·군)</option>
+            <option value="청주시">청주시</option>
+            <option value="충주시">충주시</option>
+            <option value="제천시">제천시</option>
+            <option value="보은군">보은군</option>
+            <option value="옥천군">옥천군</option>
+            <option value="영동군">영동군</option>
+            <option value="증평군">증평군</option>
+            <option value="진천군">진천군</option>
+            <option value="괴산군">괴산군</option>
+            <option value="음성군">음성군</option>
+            <option value="단양군">단양군</option>
+          </select>
+        </div>
+
+        <div class="chip-groups">
+          <div class="chip-group" id="yearChipGroup">
+            <span class="chip-label">📅 연도</span>
+            <button type="button" class="chip-btn active" data-year="ALL">전체</button>
+            <button type="button" class="chip-btn" data-year="2024">2024년</button>
+            <button type="button" class="chip-btn" data-year="2025">2025년</button>
+            <button type="button" class="chip-btn" data-year="2026">2026년</button>
+          </div>
+
+          <div class="chip-group" id="seasonChipGroup">
+            <span class="chip-label">🌿 계절</span>
+            <button type="button" class="chip-btn season-btn active" data-season="ALL">전체</button>
+            <button type="button" class="chip-btn season-btn" data-season="봄">봄(3~5월)</button>
+            <button type="button" class="chip-btn season-btn" data-season="여름">여름(6~8월)</button>
+            <button type="button" class="chip-btn season-btn" data-season="가을">가을(9~11월)</button>
+            <button type="button" class="chip-btn season-btn" data-season="겨울">겨울(12~2월)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= 2. 메인 도감 카드 그리드 ================= -->
+  <main>
+    <section class="book-grid" id="wildflowerGrid" aria-label="충청북도 야생화 도감 목록"></section>
+  </main>
+
+  <!-- 우측 하단 플로팅 액션 버튼 -->
+  <button type="button" class="fab-btn" id="openCreateFab">
+    <span>➕</span>
+    <span>야생화 기록</span>
+  </button>
+
+  <!-- ================= 3. '+ 새 야생화 카드 만들기' 모달 ================= -->
+  <div class="modal-backdrop" id="createModal" role="dialog" aria-modal="true" aria-labelledby="createModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="createModalTitle">🌱 새 야생화 도감 카드 만들기</h2>
+        <button type="button" class="btn-close" id="closeCreateModal" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="createFlowerForm">
+          <!-- 1. 야생화 이름 -->
+          <div class="form-group">
+            <label class="form-label" for="createNameInput">1. 야생화 이름</label>
+            <div class="name-input-row">
+              <input type="text" id="createNameInput" class="text-input" placeholder="예: 할미꽃, 제비꽃, 노루귀" required />
+              <label class="unknown-checkbox-label">
+                <input type="checkbox" id="createUnknownCheck" />
+                <span>❓ 이름을 모르겠어요</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 2. 야생화 사진첩 (다중 업로드 & 대표 썸네일 별표 지정) -->
+          <div class="form-group">
+            <label class="form-label">2. 야생화 사진첩 <small>(여러 장 선택 가능 · ⭐ 별표를 눌러 도감 표지 지정)</small></label>
+            <div class="photo-upload-box">
+              <input type="file" id="createPhotoInput" accept="image/*" multiple hidden />
+              <button type="button" class="upload-trigger-btn" id="triggerCreatePhotoBtn">
+                <span>📷 사진첩에서 사진 여러 장 올리기</span>
+              </button>
+              <p style="font-size:0.8rem; color:#607D8B; margin-top:6px;">스마트폰 카메라 촬영 또는 갤러리에서 여러 장을 한 번에 고를 수 있어요.</p>
+              <div class="photo-preview-grid" id="createPhotoPreviewGrid"></div>
+            </div>
+          </div>
+
+          <!-- 3. 볼 수 있는 장소 -->
+          <div class="form-group">
+            <label class="form-label">3. 볼 수 있는 장소</label>
+            <div class="two-col-row">
+              <select id="createRegionSelect" class="select-input" required>
+                <option value="청주시">청주시</option>
+                <option value="충주시">충주시</option>
+                <option value="제천시">제천시</option>
+                <option value="보은군">보은군</option>
+                <option value="옥천군">옥천군</option>
+                <option value="영동군">영동군</option>
+                <option value="증평군">증평군</option>
+                <option value="진천군">진천군</option>
+                <option value="괴산군">괴산군</option>
+                <option value="음성군">음성군</option>
+                <option value="단양군">단양군</option>
+              </select>
+              <input type="text" id="createSpotInput" class="text-input" placeholder="구체적 장소 (예: 산막이옛길 초입 돌담길)" required />
+            </div>
+          </div>
+
+          <!-- 4. 관찰 기록 및 특징 -->
+          <div class="form-group">
+            <label class="form-label" for="createNoteInput">4. 관찰 기록 및 특징</label>
+            <textarea id="createNoteInput" class="textarea-input" rows="4" placeholder="꽃잎의 색깔과 모양, 잎의 생김새, 주변 환경이나 발견했을 때의 느낌을 자유롭게 적어 주세요." required></textarea>
+          </div>
+
+          <!-- 5. 발견 날짜 & 기록자 -->
+          <div class="two-col-row">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="createDateInput">5. 발견 날짜</label>
+              <input type="date" id="createDateInput" class="text-input" required />
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="createAuthorInput">6. 기록자 (학교/학년반/이름)</label>
+              <input type="text" id="createAuthorInput" class="text-input" placeholder="예: 청주 OO초 4학년 2반 김하늘" required />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" id="cancelCreateBtn">취소</button>
+            <button type="submit" class="btn-primary">🌸 도감에 등록하기</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 4. 야생화 상세 페이지 & 누적 편집 모달 ================= -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+    <div class="modal-box detail-wide">
+      <div class="modal-header">
+        <h2 id="detailModalTitle">📖 야생화 도감 상세 보기</h2>
+        <div class="detail-toolbar">
+          <button type="button" class="btn-edit-mode" id="toggleEditModeBtn">✏️ 수정 / 기록 추가하기</button>
+          <button type="button" class="btn-print-sheet" id="printWorksheetBtn">🖨️ A4 관찰 학습지 인쇄하기</button>
+          <button type="button" class="btn-close" id="closeDetailModal" aria-label="닫기">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body" id="detailModalBody">
+        <!-- JS에서 상세 보기 또는 편집 모드로 렌더링 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 5. A4 세로 1장 초등학생용 관찰 학습지 인쇄 영역 ================= -->
+  <section id="print-worksheet-area" aria-hidden="true"></section>
+
+  <!-- 알림 토스트 -->
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* =========================================================================
+       1. 데이터 저장소 및 SVG 식물 세밀화 기본 이미지 생성기
+       ========================================================================= */
+    const STORAGE_KEY = 'chungbuk_wildflower_encyclopedia_v1';
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'chungbuk-wildflower-book';
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let isCloudReady = false;
+          <path d="M205,225 Q265,200 280,245 Q235,242 205,225 Z" fill="${stemColor}" opacity="0.85"/>
+          <g transform="translate(225,108) rotate(28)">
+            <path d="M0,0 C-36,24 -34,68 -14,84 C-6,68 0,62 0,62 C0,62 6,68 14,84 C34,68 36,24 0,0 Z" fill="${petalColor}"/>
+            <path d="M0,4 C-18,26 -16,62 0,76 C16,62 18,26 0,4 Z" fill="${centerColor}" opacity="0.45"/>
+            <circle cx="0" cy="48" r="7" fill="#FDD835"/>
+          </g>`;
+      } else if (shape === 'violet') {
+        // 제비꽃 / 노루귀형 5~6장 꽃잎
+        blossomSvg = `
+          <path d="M200,265 Q195,190 200,130" stroke="${stemColor}" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M200,245 C155,215 125,245 165,268 Z" fill="${stemColor}"/>
+          <path d="M200,245 C245,215 275,245 235,268 Z" fill="${stemColor}"/>
+          <g transform="translate(200,125)">
+            <ellipse cx="-24" cy="-16" rx="22" ry="16" transform="rotate(-25 -24 -16)" fill="${petalColor}"/>
+            <ellipse cx="24" cy="-16" rx="22" ry="16" transform="rotate(25 24 -16)" fill="${petalColor}"/>
+            <ellipse cx="-30" cy="10" rx="24" ry="15" transform="rotate(15 -30 10)" fill="${petalColor}" opacity="0.92"/>
+            <ellipse cx="30" cy="10" rx="24" ry="15" transform="rotate(-15 30 10)" fill="${petalColor}" opacity="0.92"/>
+            <ellipse cx="0" cy="26" rx="22" ry="24" fill="${petalColor}"/>
+            <circle cx="0" cy="4" r="9" fill="${centerColor}"/>
+          </g>`;
+      } else if (shape === 'heart') {
+        // 금낭화형 심장 모양 꽃송이들
+        blossomSvg = `
+          <path d="M120,255 Q185,120 295,135" stroke="${stemColor}" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M150,210 Q110,180 95,215 Q130,220 150,210 Z" fill="${stemColor}"/>
+          <g transform="translate(185,148)">
+            <line x1="0" y1="-12" x2="0" y2="4" stroke="${stemColor}" stroke-width="3"/>
+            <path d="M0,8 C-16,-4 -26,18 0,34 C26,18 16,-4 0,8 Z" fill="${petalColor}"/>
+            <path d="M-5,32 L0,44 L5,32 Z" fill="#FFFFFF"/>
+          </g>
+          <g transform="translate(232,140) scale(0.92)">
+            <line x1="0" y1="-12" x2="0" y2="4" stroke="${stemColor}" stroke-width="3"/>
+            <path d="M0,8 C-16,-4 -26,18 0,34 C26,18 16,-4 0,8 Z" fill="${petalColor}"/>
+            <path d="M-5,32 L0,44 L5,32 Z" fill="#FFFFFF"/>
+          </g>
+          <g transform="translate(274,142) scale(0.8)">
+            <line x1="0" y1="-12" x2="0" y2="4" stroke="${stemColor}" stroke-width="3"/>
+            <path d="M0,8 C-16,-4 -26,18 0,34 C26,18 16,-4 0,8 Z" fill="${petalColor}"/>
+            <path d="M-5,32 L0,44 L5,32 Z" fill="#FFFFFF"/>
+          </g>`;
+      } else {
+        // 구절초 / 복수초형 방사형 꽃잎
+        let petals = '';
+        for (let i = 0; i < 12; i++) {
+          const deg = i * 30;
+          petals += `<ellipse cx="0" cy="-32" rx="9" ry="24" fill="${petalColor}" transform="rotate(${deg})"/>`;
+        }
+        blossomSvg = `
+          <path d="M200,268 Q205,195 200,128" stroke="${stemColor}" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M202,215 Q148,195 138,230 Q178,235 202,215 Z" fill="${stemColor}"/>
+          <path d="M202,195 Q255,175 266,210 Q226,215 202,195 Z" fill="${stemColor}"/>
+          <g transform="translate(200,125)">
+            ${petals}
+            <circle cx="0" cy="0" r="15" fill="${centerColor}"/>
+            <circle cx="-4" cy="-3" r="3" fill="#FFF9C4" opacity="0.7"/>
+          </g>`;
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+        <defs>
+          <radialGradient id="g" cx="50%" cy="42%" r="65%">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="url(#g)"/>
+        <circle cx="95" cy="70" r="55" fill="${petalColor}" opacity="0.12"/>
+        <circle cx="315" cy="230" r="65" fill="${stemColor}" opacity="0.12"/>
+        ${blossomSvg}
+        <text x="380" y="284" text-anchor="end" font-family="sans-serif" font-size="12" fill="#607D8B" opacity="0.75">${label}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // 충북 8개 지역 초기 샘플 데이터 (각 샘플마다 사진 2~3장 + 누적 관찰 기록 포함)
+    const INITIAL_SAMPLE_DATA = [
+      {
+        id: 'wf-1',
+        name: '할미꽃',
+        isUnknown: false,
+        date: '2026-04-06',
+        season: '봄',
+        coverIndex: 0,
+        photos: [
+          createBotanicalSvgDataUrl({ bg1: '#FFFDF7', bg2: '#EFE8DA', petalColor: '#6A1B9A', centerColor: '#CE93D8', stemColor: '#558B2F', shape: 'bell', label: '청주 무심천 제방' }),
+          createBotanicalSvgDataUrl({ bg1: '#F9FBE7', bg2: '#E6EE9C', petalColor: '#4A148C', centerColor: '#F3E5F5', stemColor: '#689F38', shape: 'bell', label: '솜털 줄기 근접' }),
+          createBotanicalSvgDataUrl({ bg1: '#FFF8E1', bg2: '#F5E6CA', petalColor: '#7B1FA2', centerColor: '#FDD835', stemColor: '#33691E', shape: 'bell', label: '양지바른 풀밭' })
+        ],
+        places: [
+          { region: '청주시', spot: '무심천 체육공원 인근 양지바른 제방 풀밭' },
+          { region: '청주시', spot: '상당산성 남문 아래 햇볕 잘 드는 언덕' }
+        ],
+        records: [
+          {
+            date: '2026-04-06',
+            author: '청주 상당초 4학년 1반 이서준',
+            text: '줄기와 꽃받침 전체에 하얗고 보송보송한 솜털이 가득 나 있어서 햇빛을 받으면 은빛으로 반짝입니다. 검붉은 자주색 꽃송이가 땅을 향해 수줍게 고개를 숙이고 있어요.'
+          },
+          {
+            date: '2026-04-14',
+            author: '충북 야생화 연구회 김민지 교사',
+            text: '일주일 뒤 다시 찾아가니 꽃잎이 지고 하얀 긴 털이 뭉친 열매(수과)가 할머니의 흰머리처럼 동그랗게 피어났습니다.'
+          }
+        ]
+      },
+      {
+        id: 'wf-2',
+        name: '노루귀',
+        isUnknown: false,
+        date: '2026-03-22',
+        season: '봄',
+        coverIndex: 0,
+        photos: [
+          createBotanicalSvgDataUrl({ bg1: '#FDF7FA', bg2: '#F3E5F5', petalColor: '#BA68C8', centerColor: '#FFF59D', stemColor: '#6D4C41', shape: 'violet', label: '괴산 산막이옛길' }),
+          createBotanicalSvgDataUrl({ bg1: '#F3F8F2', bg2: '#DCEDC8', petalColor: '#F48FB1', centerColor: '#FFF176', stemColor: '#5D4037', shape: 'violet', label: '낙엽 사이 개화' })
+        ],
+        places: [
+          { region: '괴산군', spot: '산막이옛길 초입 참나무 숲 낙엽 사이' }
+        ],
+        records: [
+          {
+            date: '2026-03-22',
+            author: '괴산 동인초 생태탐사반',
+            text: '아직 새잎이 나오기 전 마른 갈색 낙엽을 뚫고 연분홍빛 꽃이 먼저 피었습니다. 돌돌 말려 올라오는 새잎의 보송보송한 솜털이 정말 어린 노루의 귀를 닮았습니다.'
+          }
+        ]
+      },
+      {
+        id: 'wf-3',
+        name: '금낭화',
+        isUnknown: false,
+        date: '2025-05-03',
+        season: '봄',
+        coverIndex: 0,
+        photos: [
+          createBotanicalSvgDataUrl({ bg1: '#FFF8F9', bg2: '#FCE4EC', petalColor: '#EC407A', centerColor: '#FFFFFF', stemColor: '#388E3C', shape: 'heart', label: '보은 속리산 세조길' }),
+          createBotanicalSvgDataUrl({ bg1: '#F1F8E9', bg2: '#DCEDC8', petalColor: '#D81B60', centerColor: '#FFF8E1', stemColor: '#2E7D32', shape: 'heart', label: '복주머니 꽃송이' }),
+          createBotanicalSvgDataUrl({ bg1: '#FFFDE7', bg2: '#F9FBE7', petalColor: '#F06292', centerColor: '#FFFFFF', stemColor: '#43A047', shape: 'heart', label: '계곡 바위 옆 군락' })
+        ],
+        places: [
+          { region: '보은군', spot: '속리산 세조길 계곡가 그늘진 바위 옆' },
+          { region: '옥천군', spot: '장령산 자연휴양림 산책로 입구' }
+        ],
+        records: [
+          {
+            date: '2025-05-03',
+            author: '보은 삼산초 박지훈 교사',
+            text: '활처럼 휘어진 꽃줄기에 진분홍색 하트 모양의 복주머니 같은 꽃들이 나란히 매달려 있습니다. 꽃 아랫부분에는 하얀 속꽃잎이 살짝 내밀고 있어 더욱 정교해 보입니다.'
+          },
+          {
+            date: '2025-05-11',
+            author: '옥천 죽향초 5학년 최유나',
+            text: '장령산 숲길에서도 같은 꽃을 발견했어요! 바람이 불 때마다 하트 모양 꽃들이 줄줄이 흔들리는 모습이 꼭 작은 등불 같았습니다.'
+          }
+        ]
+      },
+      {
+        id: 'wf-4',
+        name: '제비꽃',
+        isUnknown: false,
+        date: '2026-04-12',
+        season: '봄',
+        coverIndex: 0,
+        photos: [
+          createBotanicalSvgDataUrl({ bg1: '#F8F6FF', bg2: '#EDE7F6', petalColor: '#5E35B1', centerColor: '#FFFFFF', stemColor: '#43A047', shape: 'violet', label: '충주 탄금대 공원' }),
+          createBotanicalSvgDataUrl({ bg1: '#F1F8E9', bg2: '#E8F5E9', petalColor: '#4527A0', centerColor: '#FFF9C4', stemColor: '#2E7D32', shape: 'violet', label: '학교 화단 돌틈' })
+        ],
+        places: [
+          { region: '충주시', spot: '탄금대 소나무 숲 산책로 돌틈' },
+          { region: '청주시', spot: '청주교육대학교 부설초 운동장 스탠드 옆' }
+        ],
+        records: [
+          {
+            date: '2026-04-12',
+            author: '충주 남한강초 3학년 3반 정다은',
+            text: '진한 보라색 꽃잎 5장이 나비처럼 펼쳐져 있고 가운데 하얀 줄무늬가 보입니다. 잎이 길쭉한 주걱 모양이고 키가 작아서 허리를 숙여 자세히 관찰했습니다.'
+          }
+        ]
+      },
+      {
+        id: 'wf-5',
+        name: '물봉선',
+        isUnknown: false,
+        date: '2025-08-24',
+        season: '여름',
+        coverIndex: 0,
+        photos: [
+          createBotanicalSvgDataUrl({ bg1: '#FFF5F8', bg2: '#F8BBD0', petalColor: '#C2185B', centerColor: '#FCE4EC', stemColor: '#2E7D32', shape: 'bell', label: '단양 도담삼봉 계곡' }),
+          createBotanicalSvgDataUrl({ bg1: '#E8F5E9', bg2: '#C8E6C9', petalColor: '#AD1457', centerColor: '#FFF59D', stemColor: '#1B5E20', shape: 'bell', label: '물가 습지 군락' })
+        ],
+        places: [
+          { region: '단양군', spot: '도담삼봉 인근 남한강변 물가 습지' }
+        ],
+        records: [
+          {
+            date: '2025-08-24',
+            author: '단양 매포초 생태동아리',
+            text: '시원한 물가 근처 습한 땅에서 무리 지어 자라고 있었습니다. 진분홍색 꽃 뒤쪽 꼬리(거)가 달팽이처럼 동그랗게 말려 있는 점이 신기했습니다.'
+          }
+        ]
+      },
+      {
+        id: 'wf-6',
+        name: '구절초',
+        isUnknown: false,
+        date: '2024-10-15',
+        season: '가을',
+        coverIndex: 0,
+        photos: [
+          createBotanicalSvgDataUrl({ bg1: '#FFFDF9', bg2: '#F3EFE6', petalColor: '#FFFFFF', centerColor: '#FBC02D', stemColor: '#558B2F', shape: 'daisy', label: '옥천 장령산 능선' }),
+          createBotanicalSvgDataUrl({ bg1: '#FFF8E1', bg2: '#FFECB3', petalColor: '#FCE4EC', centerColor: '#F9A825', stemColor: '#33691E', shape: 'daisy', label: '연분홍 구절초' }),
+          createBotanicalSvgDataUrl({ bg1: '#F9FBE7', bg2: '#F0F4C3', petalColor: '#FFFDE7', centerColor: '#F57F17', stemColor: '#689F38', shape: 'daisy', label: '가을 햇살 능선' })
+        ],
+        places: [
+          { region: '옥천군', spot: '장령산 전망대 가는 길 양지 능선' },
+          { region: '영동군', spot: '월류봉 둘레길 바위 언덕' }
+        ],
+        records: [
+          {
+            date: '2024-10-15',
+            author: '충북 야생화 연구회 정현우 교사',
+            text: '가을바람이 불기 시작하는 10월 중순 산길에 하얗고 연한 분홍빛의 구절초가 활짝 피었습니다. 코를 가까이 대면 은은하고 향긋한 들국화 향기가 납니다.'
+          }
+        ]
+      },
+      {
+        id: 'wf-7',
+        name: '얼레지',
+        isUnknown: false,
+        date: '2025-04-02',
+        season: '봄',
+        coverIndex: 0,
+        photos: [
+          createBotanicalSvgDataUrl({ bg1: '#FCF4FF', bg2: '#E1BEE7', petalColor: '#AB47BC', centerColor: '#4A148C', stemColor: '#558B2F', shape: 'bell', label: '진천 농다리 초롱길' }),
+          createBotanicalSvgDataUrl({ bg1: '#F1F8E9', bg2: '#DCEDC8', petalColor: '#8E24AA', centerColor: '#F3E5F5', stemColor: '#33691E', shape: 'bell', label: '자주색 얼룩 잎' })
+        ],
+        places: [
+          { region: '진천군', spot: '농다리 건너 초롱길 숲속 그늘' }
+        ],
+        records: [
+          {
+            date: '2025-04-02',
+            author: '진천 상산초 6학년 강민서',
+            text: '6장의 연보라색 꽃잎이 뒤로 활짝 젖혀져 있고, 꽃잎 안쪽에 진한 자주색 W자 무늬가 선명합니다. 잎에도 자주색 얼룩무늬가 있어서 이름을 쉽게 외울 수 있었어요.'
+          }
+        ]
+      },
+      {
+        id: 'wf-8',
+        name: '복수초',
+        isUnknown: false,
+        date: '2026-02-25',
+        season: '겨울',
+        coverIndex: 0,
+        photos: [
+          createBotanicalSvgDataUrl({ bg1: '#FFFDE7', bg2: '#FFF59D', petalColor: '#FDD835', centerColor: '#F57F17', stemColor: '#689F38', shape: 'daisy', label: '제천 의림지 솔밭공원' }),
+          createBotanicalSvgDataUrl({ bg1: '#ECEFF1', bg2: '#CFD8DC', petalColor: '#FBC02D', centerColor: '#E65100', stemColor: '#558B2F', shape: 'daisy', label: '늦겨울 눈 속 개화' })
+        ],
+        places: [
+          { region: '제천시', spot: '의림지 솔밭공원 옆 양지바른 비탈' }
+        ],
+        records: [
+          {
+            date: '2026-02-25',
+            author: '제천 의림초 5학년 윤도현',
+            text: '아직 군데군데 하얀 눈이 녹지 않은 늦겨울 숲속에서 황금빛 복수초가 가장 먼저 꽃을 피웠습니다. 햇빛을 받으면 꽃잎이 활짝 열리고 구름이 끼면 오므라듭니다.'
+          }
+        ]
+      }
+    ];
+
+    // 상태 변수
+    let wildflowers = [];
+    let filterState = {
+      search: '',
+      year: 'ALL',
+      season: 'ALL',
+      region: 'ALL'
+    };
+
+    // 새 카드 생성 임시 사진 배열
+    let createDraftPhotos = [];
+    let createDraftCoverIdx = 0;
+
+    // 상세 모달 상태
+    let activeDetailId = null;
+    let activeGalleryIdx = 0;
+    let isEditMode = false;
+    let editDraftPhotos = [];
+    let editDraftCoverIdx = 0;
+
+    /* =========================================================================
+       2. 유틸리티 함수 (계절 판별, 이미지 압축 리사이징, 토스트)
+       ========================================================================= */
+    function getSeasonFromDate(dateStr) {
+      if (!dateStr) return '봄';
+      const parts = dateStr.split('-');
+      const month = parseInt(parts[1], 10);
+      if (month >= 3 && month <= 5) return '봄';
+      if (month >= 6 && month <= 8) return '여름';
+      if (month >= 9 && month <= 11) return '가을';
+      return '겨울';
+    }
+
+    function getSeasonEmoji(season) {
+      const map = { '봄': '🌸', '여름': '🌿', '가을': '🍁', '겨울': '❄️' };
+      return map[season] || '🌼';
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    // localStorage 용량 초과 방지를 위한 클라이언트 이미지 자동 리사이징 및 JPEG 압축
+    function compressImageFile(file, maxDim = 640, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+    function updateSyncBadge(text, isLive = false) {
+      const badge = document.getElementById('syncStatusBadge');
+      if (!badge) return;
+      badge.textContent = text;
+      if (isLive) {
+        badge.style.background = '#E8F5E9';
+        badge.style.color = '#1B5E20';
+        badge.style.borderColor = '#A5D6A7';
+      } else {
+        badge.style.background = '#FFF8E1';
+        badge.style.color = '#6D4C41';
+        badge.style.borderColor = '#FFE082';
+      }
+    }
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          wildflowers = JSON.parse(JSON.stringify(INITIAL_SAMPLE_DATA));
+          renderGrid();
+          updateSyncBadge('📱 오프라인 미리보기 모드', false);
+          return;
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        if (!currentUser) return;
+
+        const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'wildflowers');
+
+        // 최초 실행 시 샘플 데이터가 비어 있으면 기본 8종을 클라우드에 등록
+        const initialSnap = await getDocs(colRef);
+        if (initialSnap.empty) {
+          for (const sample of INITIAL_SAMPLE_DATA) {
+            await setDoc(doc(colRef, sample.id), {
+              ...sample,
+              createdAt: Date.now()
+            });
+          }
+        }
+
+        // 실시간 동기화 리스너 (누군가 등록/수정하면 모든 기기 화면이 즉시 업데이트됨)
+        onSnapshot(
+          colRef,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((docSnap) => {
+              list.push(docSnap.data());
+            });
+            list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            wildflowers = list;
+            isCloudReady = true;
+            updateSyncBadge('🟢 실시간 공동 도감 연결됨', true);
+            renderGrid();
+            if (activeDetailId && !isEditMode) {
+              renderDetailModalContent();
+            }
+          },
+          (error) => {
+            console.error('실시간 동기화 오류:', error);
+            updateSyncBadge('⚠️ 동기화 일시 지연', false);
+          }
+        );
+      } catch (err) {
+        console.error('클라우드 초기화 오류:', err);
+        wildflowers = JSON.parse(JSON.stringify(INITIAL_SAMPLE_DATA));
+        renderGrid();
+        updateSyncBadge('⚠️ 연결 확인 필요', false);
+      }
+    }
+
+    async function saveFlowerCard(cardObj) {
+      if (isCloudReady && db && currentUser) {
+        try {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'wildflowers', cardObj.id);
+          await setDoc(docRef, cardObj);
+        } catch (e) {
+          console.error('저장 실패:', e);
+          showToast('⚠️ 저장 중 오류가 발생했습니다. 사진 용량을 줄여 다시 시도해 주세요.');
+        }
+      } else {
+        renderGrid();
+      }
+    }
+
+    /* =========================================================================
+       3. 메인 도감 카드 그리드 렌더링 & 필터링
+       ========================================================================= */
+    function getFilteredWildflowers() {
+      return wildflowers.filter((item) => {
+        const itemYear = (item.date || '').slice(0, 4);
+        if (filterState.year !== 'ALL' && itemYear !== filterState.year) return false;
+        if (filterState.season !== 'ALL' && item.season !== filterState.season) return false;
+        if (filterState.region !== 'ALL') {
+          const hasRegion = (item.places || []).some((p) => p.region === filterState.region);
+          if (!hasRegion) return false;
+        }
+        if (filterState.search.trim() !== '') {
+          const q = filterState.search.trim().toLowerCase();
+          const nameMatch = (item.name || '').toLowerCase().includes(q);
+          const placeMatch = (item.places || []).some(
+            (p) => p.region.toLowerCase().includes(q) || p.spot.toLowerCase().includes(q)
+          );
+          const recordMatch = (item.records || []).some(
+            (r) => r.text.toLowerCase().includes(q) || r.author.toLowerCase().includes(q)
+          );
+          if (!nameMatch && !placeMatch && !recordMatch) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('wildflowerGrid');
+      const filtered = getFilteredWildflowers();
+      document.getElementById('totalCountBadge').textContent = `표시 중 ${filtered.length}종 / 전체 ${wildflowers.length}종`;
+
+      // 맨 첫 번째 자리: '+ 새 야생화 카드 만들기' 대형 버튼 카드
+      let html = `
+        <div class="add-card-slot" id="firstSlotAddCard" role="button" tabindex="0" aria-label="새 야생화 카드 만들기">
+          <div class="add-card-circle">+</div>
+          <h3>새 야생화 카드 만들기</h3>
+          <p>우리 동네에서 발견한 야생화 사진첩과 관찰 기록을 도감에 추가해 보세요!</p>
+        </div>
+      `;
+
+      if (filtered.length === 0) {
+        html += `
+          <div class="empty-state">
+            <p style="font-size:1.15rem; font-weight:800; color:#37474F; margin-bottom:6px;">🔍 조건에 맞는 야생화 카드가 아직 없어요.</p>
+            <p style="font-size:0.9rem;">다른 연도·계절·시군을 선택하거나 첫 번째 카드를 눌러 직접 등록해 보세요!</p>
+          </div>
+        `;
+      } else {
+        filtered.forEach((item) => {
+          const coverIdx = item.coverIndex >= 0 && item.coverIndex < item.photos.length ? item.coverIndex : 0;
+          const coverSrc = item.photos[coverIdx] || '';
+          const primaryPlace = item.places && item.places[0] ? `${item.places[0].region} ${item.places[0].spot}` : '충청북도';
+          const extraPlaceCount = item.places && item.places.length > 1 ? ` 외 ${item.places.length - 1}곳` : '';
+          const yearStr = (item.date || '').slice(0, 4);
+          const firstAuthor = item.records && item.records[0] ? item.records[0].author : '충북 탐사대';
+
+          html += `
+            <article class="flower-card" data-id="${escapeHtml(item.id)}" tabindex="0">
+              <div class="thumb-frame">
+                <img class="thumb-img-base" src="${coverSrc}" alt="${escapeHtml(item.name)}" loading="lazy" />
+                <img class="thumb-img-wash" src="${coverSrc}" alt="" aria-hidden="true" loading="lazy" />
+                <div class="watercolor-paper-overlay"></div>
+                <div class="thumb-badges-top">
+                  <span class="badge-season">${getSeasonEmoji(item.season)} ${escapeHtml(item.season)} · ${escapeHtml(yearStr)}</span>
+                  <span class="badge-photo-count">📷 ${item.photos.length}장</span>
+                </div>
+              </div>
+              <div class="card-body">
+                <div>
+                  <div class="card-title-wrap">
+                    <h3 class="card-flower-name">${escapeHtml(item.name)}</h3>
+                    ${item.isUnknown ? '<span class="badge-unknown">❓ 이름을 알려주세요</span>' : ''}
+                  </div>
+                  <div class="card-place" style="margin-top:8px;">
+                    <span>📍</span>
+                    <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(primaryPlace)}${escapeHtml(extraPlaceCount)}</span>
+                  </div>
+                </div>
+                <div class="card-footer-meta">
+                  <span>🗓️ ${escapeHtml(item.date)}</span>
+                  <span style="max-width:52%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">✍️ ${escapeHtml(firstAuthor)}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        });
+      }
+
+      grid.innerHTML = html;
+
+      // 첫 번째 카드 클릭 이벤트
+      const addSlot = document.getElementById('firstSlotAddCard');
+      if (addSlot) {
+        addSlot.addEventListener('click', openCreateModal);
+        addSlot.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openCreateModal();
+          }
+        });
+      }
+
+      // 각 도감 카드 클릭 시 상세 모달 열기
+      grid.querySelectorAll('.flower-card').forEach((card) => {
+        card.addEventListener('click', () => openDetailModal(card.dataset.id));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDetailModal(card.dataset.id);
+          }
+        });
+      });
+    }
+
+    /* =========================================================================
+       4. '+ 새 야생화 카드 만들기' 모달 로직
+       ========================================================================= */
+    function openCreateModal() {
+      document.getElementById('createFlowerForm').reset();
+      const nameInput = document.getElementById('createNameInput');
+      nameInput.disabled = false;
+      nameInput.value = '';
+      document.getElementById('createDateInput').value = new Date().toISOString().slice(0, 10);
+
+      createDraftPhotos = [];
+      createDraftCoverIdx = 0;
+      renderCreatePhotoPreviews();
+
+      document.getElementById('createModal').classList.add('open');
+    }
+
+    function closeCreateModal() {
+      document.getElementById('createModal').classList.remove('open');
+    }
+
+    function renderCreatePhotoPreviews() {
+      const container = document.getElementById('createPhotoPreviewGrid');
+      if (createDraftPhotos.length === 0) {
+        container.innerHTML = '';
+        return;
+      }
+      container.innerHTML = createDraftPhotos
+        .map(
+          (src, idx) => `
+          <div class="preview-item ${idx === createDraftCoverIdx ? 'is-cover' : ''}">
+            <img src="${src}" alt="업로드 사진 ${idx + 1}" />
+            <button type="button" class="btn-star-cover" data-idx="${idx}">
+              ${idx === createDraftCoverIdx ? '⭐ 대표 표지' : '☆ 표지 지정'}
+            </button>
+            <button type="button" class="btn-remove-photo" data-idx="${idx}" title="사진 삭제">✕</button>
+          </div>
+        `
+        )
+        .join('');
+
+      container.querySelectorAll('.btn-star-cover').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          createDraftCoverIdx = parseInt(btn.dataset.idx, 10);
+          renderCreatePhotoPreviews();
+        });
+      });
+
+      container.querySelectorAll('.btn-remove-photo').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const removeIdx = parseInt(btn.dataset.idx, 10);
+          createDraftPhotos.splice(removeIdx, 1);
+          if (createDraftCoverIdx >= createDraftPhotos.length) {
+            createDraftCoverIdx = Math.max(0, createDraftPhotos.length - 1);
+          }
+          renderCreatePhotoPreviews();
+        });
+      });
+    }
+
+    /* =========================================================================
+       5. 야생화 상세 페이지 & 수정/기록 추가하기(누적 편집) 로직
+       ========================================================================= */
+    function openDetailModal(id) {
+      const item = wildflowers.find((w) => w.id === id);
+      if (!item) return;
+
+      activeDetailId = id;
+      activeGalleryIdx = item.coverIndex >= 0 && item.coverIndex < item.photos.length ? item.coverIndex : 0;
+      isEditMode = false;
+
+      renderDetailModalContent();
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.remove('open');
+      activeDetailId = null;
+      isEditMode = false;
+    }
+
+    function enterEditMode() {
+      const item = wildflowers.find((w) => w.id === activeDetailId);
+      if (!item) return;
+      isEditMode = true;
+      editDraftPhotos = [...item.photos];
+      editDraftCoverIdx = item.coverIndex >= 0 && item.coverIndex < item.photos.length ? item.coverIndex : 0;
+      renderDetailModalContent();
+    }
+
+    function renderDetailModalContent() {
+      const item = wildflowers.find((w) => w.id === activeDetailId);
+      if (!item) return;
+
+      const body = document.getElementById('detailModalBody');
+      const editBtn = document.getElementById('toggleEditModeBtn');
+      const printBtn = document.getElementById('printWorksheetBtn');
+
+      if (!isEditMode) {
+        // 일반 상세 보기 모드
+        editBtn.textContent = '✏️ 수정 / 기록 추가하기';
+        printBtn.style.display = 'inline-flex';
+
+        if (activeGalleryIdx >= item.photos.length) activeGalleryIdx = 0;
+        const currentPhoto = item.photos[activeGalleryIdx] || '';
+
+        const thumbsHtml = item.photos
+          .map(
+            (src, idx) => `
+            <button type="button" class="gallery-thumb-btn ${idx === activeGalleryIdx ? 'active' : ''}" data-idx="${idx}" title="사진 ${idx + 1} 보기">
+              <img src="${src}" alt="${escapeHtml(item.name)} 사진 ${idx + 1}" />
+            </button>
+          `
+          )
+          .join('');
+
+        const placesHtml = (item.places || [])
+          .map((p) => `<li>📍 <strong>${escapeHtml(p.region)}</strong> · ${escapeHtml(p.spot)}</li>`)
+          .join('');
+
+        const recordsHtml = (item.records || [])
+          .map(
+            (r, idx) => `
+            <div class="timeline-item">
+              <div class="timeline-item-head">
+                <span>📝 기록 #${idx + 1} · ${escapeHtml(r.author)}</span>
+                <span>🗓️ ${escapeHtml(r.date)}</span>
+              </div>
+              <div class="timeline-item-text">${escapeHtml(r.text)}</div>
+            </div>
+          `
+          )
+          .join('');
+
+        body.innerHTML = `
+          <div class="detail-layout">
+            <!-- 좌측: 선명한 원본 야생화 사진첩 갤러리 -->
+            <div class="gallery-viewer">
+              <div class="gallery-main-stage">
+                <img src="${currentPhoto}" alt="${escapeHtml(item.name)}" />
+                <div class="gallery-caption-bar">
+                  <span class="gallery-pill">📷 사진첩 ${activeGalleryIdx + 1} / ${item.photos.length}</span>
+                  ${activeGalleryIdx === item.coverIndex ? '<span class="gallery-pill" style="background:#FBC02D; color:#3E2723;">⭐ 도감 표지 사진</span>' : ''}
+                </div>
+              </div>
+              <div class="gallery-thumbs">${thumbsHtml}</div>
+              <p style="font-size:0.8rem; color:#607D8B; margin-top:8px;">💡 상세 보기에서는 학생들이 촬영한 원본 화질로 선명하게 관찰할 수 있습니다.</p>
+            </div>
+
+            <!-- 우측: 도감 양식 정보 & 누적 기록 -->
+            <div class="encyclopedia-sheet">
+              <div class="sheet-header-block">
+                <div class="sheet-meta-tags">
+                  <span class="tag-pill">${getSeasonEmoji(item.season)} ${escapeHtml(item.season)} 야생화</span>
+                  <span class="tag-pill">🗓️ 최초 발견: ${escapeHtml(item.date)}</span>
+                </div>
+                <div class="sheet-title">
+                  <span>${escapeHtml(item.name)}</span>
+                  ${item.isUnknown ? '<span class="badge-unknown">❓ 이름을 알려주세요</span>' : ''}
+                </div>
+              </div>
+
+              <div>
+                <div class="sheet-section-title">🗺️ 볼 수 있는 장소 (${item.places.length}곳)</div>
+                <ul class="place-list">${placesHtml}</ul>
+              </div>
+
+              <div>
+                <div class="sheet-section-title">🔍 관찰 기록 및 특징 (총 ${item.records.length}건의 기록)</div>
+                <div class="timeline-list">${recordsHtml}</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        body.querySelectorAll('.gallery-thumb-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeGalleryIdx = parseInt(btn.dataset.idx, 10);
+            renderDetailModalContent();
+          });
+        });
+      } else {
+        // ⑤ 상세 페이지 내 '수정 및 내용 추가' 편집 모드
+        editBtn.textContent = '👀 상세 보기로 돌아가기';
+        printBtn.style.display = 'none';
+
+        const editPhotosHtml = editDraftPhotos
+          .map(
+            (src, idx) => `
+            <div class="preview-item ${idx === editDraftCoverIdx ? 'is-cover' : ''}">
+              <img src="${src}" alt="사진 ${idx + 1}" />
+              <button type="button" class="btn-star-cover" data-idx="${idx}">
+                ${idx === editDraftCoverIdx ? '⭐ 대표 표지' : '☆ 표지 지정'}
+              </button>
+              ${
+                editDraftPhotos.length > 1
+                  ? `<button type="button" class="btn-remove-photo" data-idx="${idx}" title="사진 삭제">✕</button>`
+                  : ''
+              }
+            </div>
+          `
+          )
+          .join('');
+
+        const existingPlacesEditHtml = item.places
+          .map(
+            (p, idx) => `
+            <div class="two-col-row" style="margin-bottom:8px; align-items:center;">
+              <select class="select-input edit-existing-region" data-idx="${idx}">
+                ${['청주시', '충주시', '제천시', '보은군', '옥천군', '영동군', '증평군', '진천군', '괴산군', '음성군', '단양군']
+                  .map((r) => `<option value="${r}" ${r === p.region ? 'selected' : ''}>${r}</option>`)
+                  .join('')}
+              </select>
+              <input type="text" class="text-input edit-existing-spot" data-idx="${idx}" value="${escapeHtml(p.spot)}" />
+            </div>
+          `
+          )
+          .join('');
+
+        const existingRecordsEditHtml = item.records
+          .map(
+            (r, idx) => `
+            <div style="background:#FAF8F4; border:1px solid #E2DDD2; border-radius:11px; padding:10px; margin-bottom:8px;">
+              <div style="font-size:0.8rem; font-weight:700; color:#546E7A; margin-bottom:5px;">
+                기존 기록 #${idx + 1} (${escapeHtml(r.date)} · ${escapeHtml(r.author)})
+              </div>
+              <textarea class="textarea-input edit-existing-record-text" data-idx="${idx}" rows="2">${escapeHtml(r.text)}</textarea>
+            </div>
+          `
+          )
+          .join('');
+
+        body.innerHTML = `
+          <div class="edit-panel-box">
+            <div class="edit-panel-banner">
+              <span>✏️</span>
+              <span>식물 이름을 정정하거나, 새로 찍은 사진·발견 장소·관찰 기록을 기존 도감 아래에 이어서 추가할 수 있습니다.</span>
+            </div>
+
+            <!-- 이름 수정 -->
+            <div class="sub-append-box">
+              <label class="form-label" for="editNameInput">🌸 야생화 이름 수정</label>
+              <div class="name-input-row">
+                <input type="text" id="editNameInput" class="text-input" value="${escapeHtml(item.name)}" ${item.isUnknown ? 'disabled' : ''} />
+                <label class="unknown-checkbox-label">
+                  <input type="checkbox" id="editUnknownCheck" ${item.isUnknown ? 'checked' : ''} />
+                  <span>❓ 아직 이름 모름</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 사진첩 추가/삭제 & 대표 표지 변경 -->
+            <div class="sub-append-box">
+              <label class="form-label">📷 야생화 사진첩 관리 <small>(새 사진 추가 · 개별 삭제 · ⭐ 표지 변경)</small></label>
+              <input type="file" id="editAddPhotoInput" accept="image/*" multiple hidden />
+              <button type="button" class="upload-trigger-btn" id="triggerEditAddPhotoBtn">➕ 사진첩에 새 사진 추가하기</button>
+              <div class="photo-preview-grid" id="editPhotoPreviewGrid">${editPhotosHtml}</div>
+            </div>
+
+            <!-- 볼 수 있는 장소 수정 및 [+ 발견 장소 추가] -->
+            <div class="sub-append-box">
+              <label class="form-label">🗺️ 볼 수 있는 장소 수정 및 추가</label>
+              ${existingPlacesEditHtml}
+              <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #DCD7CD;">
+                <div style="font-size:0.84rem; font-weight:800; color:#2E7D32; margin-bottom:6px;">➕ 새 발견 장소 덧붙이기 (선택)</div>
+                <div class="two-col-row">
+                  <select id="appendRegionSelect" class="select-input">
+                    <option value="청주시">청주시</option>
+                    <option value="충주시">충주시</option>
+                    <option value="제천시">제천시</option>
+                    <option value="보은군">보은군</option>
+                    <option value="옥천군">옥천군</option>
+                    <option value="영동군">영동군</option>
+                    <option value="증평군">증평군</option>
+                    <option value="진천군">진천군</option>
+                    <option value="괴산군">괴산군</option>
+                    <option value="음성군">음성군</option>
+                    <option value="단양군">단양군</option>
+                  </select>
+                  <input type="text" id="appendSpotInput" class="text-input" placeholder="새로 발견한 구체적 장소를 입력하면 추가됩니다" />
+                </div>
+              </div>
+            </div>
+
+            <!-- 관찰 기록 수정 및 [+ 관찰 기록 추가] -->
+            <div class="sub-append-box">
+              <label class="form-label">🔍 관찰 기록 수정 및 새 기록 이어쓰기</label>
+              ${existingRecordsEditHtml}
+              <div style="margin-top:10px; padding-top:10px; border-top:1px dashed #DCD7CD;">
+                <div style="font-size:0.84rem; font-weight:800; color:#2E7D32; margin-bottom:6px;">➕ 새 관찰 기록 추가하기 (선택)</div>
+                <div class="two-col-row" style="margin-bottom:8px;">
+                  <input type="date" id="appendRecordDate" class="text-input" value="${new Date().toISOString().slice(0, 10)}" />
+                  <input type="text" id="appendRecordAuthor" class="text-input" placeholder="추가 기록자 (예: 보은초 4학년 최민수)" />
+                </div>
+                <textarea id="appendRecordText" class="textarea-input" rows="3" placeholder="다른 날짜나 계절에 새로 관찰한 내용을 적으면 기존 기록 아래에 차곡차곡 쌓입니다."></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" id="cancelEditModeBtn">취소</button>
+              <button type="button" class="btn-primary" id="saveEditModeBtn">💾 변경 및 추가 내용 저장하기</button>
+            </div>
+          </div>
+        `;
+
+        // 편집 모드 이벤트 연결
+        const editUnknownCheck = document.getElementById('editUnknownCheck');
+        const editNameInput = document.getElementById('editNameInput');
+        editUnknownCheck.addEventListener('change', () => {
+          if (editUnknownCheck.checked) {
+            editNameInput.value = '이름 모름';
+            editNameInput.disabled = true;
+          } else {
+            if (editNameInput.value === '이름 모름') editNameInput.value = '';
+            editNameInput.disabled = false;
+            editNameInput.focus();
+          }
+        });
+
+        document.getElementById('triggerEditAddPhotoBtn').addEventListener('click', () => {
+          document.getElementById('editAddPhotoInput').click();
+        });
+
+        document.getElementById('editAddPhotoInput').addEventListener('change', async (e) => {
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          for (const file of files) {
+            const dataUrl = await compressImageFile(file);
+            editDraftPhotos.push(dataUrl);
+          }
+          renderDetailModalContent();
+          showToast(`📷 사진 ${files.length}장이 추가되었습니다.`);
+        });
+
+        body.querySelectorAll('#editPhotoPreviewGrid .btn-star-cover').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            editDraftCoverIdx = parseInt(btn.dataset.idx, 10);
+            renderDetailModalContent();
+          });
+        });
+
+        body.querySelectorAll('#editPhotoPreviewGrid .btn-remove-photo').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.idx, 10);
+            editDraftPhotos.splice(idx, 1);
+            if (editDraftCoverIdx >= editDraftPhotos.length) {
+              editDraftCoverIdx = Math.max(0, editDraftPhotos.length - 1);
+            }
+            renderDetailModalContent();
+          });
+        });
+
+        document.getElementById('cancelEditModeBtn').addEventListener('click', () => {
+          isEditMode = false;
+          renderDetailModalContent();
+        });
+
+        document.getElementById('saveEditModeBtn').addEventListener('click', () => {
+          const isUnknown = editUnknownCheck.checked;
+          const updatedName = isUnknown ? '이름 모름' : editNameInput.value.trim();
+          if (!updatedName) {
+            showToast('⚠️ 야생화 이름을 입력하거나 [아직 이름 모름]을 체크해 주세요.');
+            return;
+          }
+
+          // 기존 장소 수정 반영
+          const updatedPlaces = [];
+          const regionEls = body.querySelectorAll('.edit-existing-region');
+          const spotEls = body.querySelectorAll('.edit-existing-spot');
+          regionEls.forEach((rel, idx) => {
+            const spotVal = spotEls[idx].value.trim();
+            if (spotVal) {
+              updatedPlaces.push({ region: rel.value, spot: spotVal });
+            }
+          });
+
+          // 새 발견 장소 추가 반영
+          const appendSpot = document.getElementById('appendSpotInput').value.trim();
+          if (appendSpot) {
+            updatedPlaces.push({
+              region: document.getElementById('appendRegionSelect').value,
+              spot: appendSpot
+            });
+          }
+
+          // 기존 관찰 기록 수정 반영
+          const updatedRecords = item.records.map((rec, idx) => {
+            const txtEl = body.querySelector(`.edit-existing-record-text[data-idx="${idx}"]`);
+            return {
+              ...rec,
+              text: txtEl ? txtEl.value.trim() : rec.text
+            };
+          });
+
+          // 새 관찰 기록 이어쓰기 추가
+          const appendText = document.getElementById('appendRecordText').value.trim();
+          if (appendText) {
+            const appendDate = document.getElementById('appendRecordDate').value || new Date().toISOString().slice(0, 10);
+            const appendAuthor = document.getElementById('appendRecordAuthor').value.trim() || '충북 생태탐사 기록자';
+            updatedRecords.push({
+              date: appendDate,
+              author: appendAuthor,
+              text: appendText
+            });
+          }
+
+          item.name = updatedName;
+          item.isUnknown = isUnknown;
+          item.photos = editDraftPhotos;
+          item.coverIndex = editDraftCoverIdx;
+          if (updatedPlaces.length > 0) item.places = updatedPlaces;
+          item.records = updatedRecords;
+
+          saveFlowerCard(item);
+          isEditMode = false;
+          activeGalleryIdx = editDraftCoverIdx;
+          renderDetailModalContent();
+          renderGrid();
+          showToast('✅ 도감 카드 수정 및 새 기록이 실시간으로 저장되었습니다!');
+        });
+      }
+    }
+
+    /* =========================================================================
+       6. 초등학생용 A4 세로 1장 관찰 학습지 인쇄 기능
+       ========================================================================= */
+    function printStudentWorksheet() {
+      const item = wildflowers.find((w) => w.id === activeDetailId);
+      if (!item) return;
+
+      const coverIdx = item.coverIndex >= 0 && item.coverIndex < item.photos.length ? item.coverIndex : 0;
+      const photoSrc = item.photos[coverIdx] || '';
+      const placesText = (item.places || []).map((p) => `${p.region} ${p.spot}`).join(' / ');
+      const recordsSummary = (item.records || [])
+        .map((r) => `• [${r.date}, ${r.author}] ${r.text}`)
+        .join('\n');
+
+      const wsArea = document.getElementById('print-worksheet-area');
+      wsArea.innerHTML = `
+        <div class="ws-frame">
+          <div>
+            <div class="ws-header">
+              <div class="ws-sub-label">🌸 충청북도 우리 동네 야생화 도감 · 초등 생태 탐사 학습지</div>
+              <div class="ws-title">우리 고장 야생화 관찰 보고서</div>
+              <div class="ws-student-row">
+                <span><span class="ws-blank-line"></span> 학년</span>
+                <span><span class="ws-blank-line"></span> 반</span>
+                <span>이름: <span class="ws-blank-line ws-blank-name"></span></span>
+              </div>
+            </div>
+
+            <table class="ws-info-table">
+              <tr>
+                <th>야생화 이름</th>
+                <td><strong>${escapeHtml(item.name)}</strong> ${item.isUnknown ? '(함께 이름을 찾아보아요!)' : ''}</td>
+                <th>발견 계절·날짜</th>
+                <td>${escapeHtml(item.season)} (${escapeHtml(item.date)})</td>
+              </tr>
+              <tr>
+                <th>볼 수 있는 곳</th>
+                <td colspan="3">${escapeHtml(placesText)}</td>
+              </tr>
+            </table>
+
+            <div class="ws-middle-grid">
+              <div class="ws-box">
+                <div class="ws-box-title">📷 우리 지역 야생화 모습</div>
+                <div class="ws-photo-wrap">
+                  <img src="${photoSrc}" alt="${escapeHtml(item.name)}" />
+                </div>
+              </div>
+              <div class="ws-box">
+                <div class="ws-box-title">🖍️ 내가 관찰한 야생화 세밀화 그리기</div>
+                <div class="ws-draw-area">꽃잎의 수, 잎 모양, 색깔을 자세히 관찰해 그려 보세요.</div>
+              </div>
+            </div>
+
+            <div class="ws-memo-box">
+              <div class="ws-box-title">🔍 도감 관찰 기록 및 특징</div>
+              <div style="white-space:pre-line;">${escapeHtml(recordsSummary)}</div>
+            </div>
+
+            <div class="ws-reflection-box">
+              <div class="ws-box-title">✏️ 야생화를 관찰하며 새롭게 알게 된 점과 나의 생각</div>
+              <div class="ws-ruled-line"></div>
+              <div class="ws-ruled-line"></div>
+              <div class="ws-ruled-line"></div>
+              <div class="ws-ruled-line"></div>
+            </div>
+          </div>
+
+          <div class="ws-footer">충북 야생화 교사 연구회 · 우리 고장의 소중한 자연을 함께 가꾸고 보호합시다.</div>
+        </div>
+      `;
+
+      window.print();
+    }
+
+    /* =========================================================================
+       7. 이벤트 바인딩 & 초기화
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      wildflowers = JSON.parse(JSON.stringify(INITIAL_SAMPLE_DATA));
+      renderGrid();
+      initCloudSync();
+
+      // 수채화 도감 모드 토글
+      const wcBtn = document.getElementById('watercolorToggleBtn');
+      wcBtn.addEventListener('click', () => {
+        const isOn = document.body.classList.toggle('watercolor-on');
+        wcBtn.classList.toggle('active', isOn);
+        showToast(isOn ? '🎨 수채화 세밀화 도감 모드가 켜졌습니다.' : '📷 원본 사진 도감 모드로 전환되었습니다.');
+      });
+
+      // 검색어 입력 필터
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        filterState.search = e.target.value;
+        renderGrid();
+      });
+
+      // 시군 드롭다운 필터
+      document.getElementById('regionSelect').addEventListener('change', (e) => {
+        filterState.region = e.target.value;
+        renderGrid();
+      });
+
+      // 연도 탭 필터
+      document.querySelectorAll('#yearChipGroup .chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#yearChipGroup .chip-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          filterState.year = btn.dataset.year;
+          renderGrid();
+        });
+      });
+
+      // 계절 칩 필터
+      document.querySelectorAll('#seasonChipGroup .chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#seasonChipGroup .chip-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          filterState.season = btn.dataset.season;
+          renderGrid();
+        });
+      });
+
+      // 플로팅 버튼 및 생성 모달 제어
+      document.getElementById('openCreateFab').addEventListener('click', openCreateModal);
+      document.getElementById('closeCreateModal').addEventListener('click', closeCreateModal);
+      document.getElementById('cancelCreateBtn').addEventListener('click', closeCreateModal);
+
+      document.getElementById('createModal').addEventListener('click', (e) => {
+        if (e.target.id === 'createModal') closeCreateModal();
+      });
+
+      // '이름을 모르겠어요' 체크박스 연동
+      const createUnknownCheck = document.getElementById('createUnknownCheck');
+      const createNameInput = document.getElementById('createNameInput');
+      createUnknownCheck.addEventListener('change', () => {
+        if (createUnknownCheck.checked) {
+          createNameInput.value = '이름 모름';
+          createNameInput.disabled = true;
+        } else {
+          createNameInput.value = '';
+          createNameInput.disabled = false;
+          createNameInput.focus();
+        }
+      });
+
+      // 다중 사진 업로드 처리
+      document.getElementById('triggerCreatePhotoBtn').addEventListener('click', () => {
+        document.getElementById('createPhotoInput').click();
+      });
+
+      document.getElementById('createPhotoInput').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        for (const file of files) {
+          const compressed = await compressImageFile(file);
+          createDraftPhotos.push(compressed);
+        }
+        renderCreatePhotoPreviews();
+        showToast(`📷 사진 ${files.length}장이 사진첩에 담겼습니다.`);
+      });
+
+      // 새 야생화 카드 저장
+      document.getElementById('createFlowerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const isUnknown = createUnknownCheck.checked;
+        const nameVal = isUnknown ? '이름 모름' : createNameInput.value.trim();
+        if (!nameVal) return;
+
+        const regionVal = document.getElementById('createRegionSelect').value;
+        const spotVal = document.getElementById('createSpotInput').value.trim();
+        const noteVal = document.getElementById('createNoteInput').value.trim();
+        const dateVal = document.getElementById('createDateInput').value || new Date().toISOString().slice(0, 10);
+        const authorVal = document.getElementById('createAuthorInput').value.trim();
+
+        // 사진을 첨부하지 않은 경우에도 수채화 도감 일러스트 자동 생성
+        const photosToSave =
+          createDraftPhotos.length > 0
+            ? [...createDraftPhotos]
+            : [
+                createBotanicalSvgDataUrl({
+                  bg1: '#FFFDF7',
+                  bg2: '#E8F5E9',
+                  petalColor: '#FBC02D',
+                  centerColor: '#6D4C41',
+                  stemColor: '#2E7D32',
+                  shape: 'daisy',
+                  label: `${regionVal} ${spotVal}`
+                })
+              ];
+
+        const newCard = {
+          id: 'wf-' + Date.now(),
+          name: nameVal,
+          isUnknown,
+          date: dateVal,
+          season: getSeasonFromDate(dateVal),
+          coverIndex: createDraftCoverIdx < photosToSave.length ? createDraftCoverIdx : 0,
+          photos: photosToSave,
+          places: [{ region: regionVal, spot: spotVal }],
+          records: [{ date: dateVal, author: authorVal, text: noteVal }],
+          createdAt: Date.now()
+        };
+
+        wildflowers.unshift(newCard);
+        saveFlowerCard(newCard);
+        closeCreateModal();
+        renderGrid();
+        showToast(`🌸 '${nameVal}' 도감 카드가 모두의 도감에 등록되었습니다!`);
+      });
+
+      // 상세 모달 제어
+      document.getElementById('closeDetailModal').addEventListener('click', closeDetailModal);
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeDetailModal();
+      });
+
+      document.getElementById('toggleEditModeBtn').addEventListener('click', () => {
+        if (isEditMode) {
+          isEditMode = false;
+          renderDetailModalContent();
+        } else {
+          enterEditMode();
+        }
+      });
+
+      document.getElementById('printWorksheetBtn').addEventListener('click', printStudentWorksheet);
+    });
+  </script>
+</body>
+</html>
